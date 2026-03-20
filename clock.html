@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f4;
+            color: #333;
+            font-family: Arial, sans-serif;
+        }
+        .clock {
+            margin: 10px;
+            font-size: 2rem;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            background: white;
+        }
+    </style>
+</head>
+<body>
+    <div id="utc" class="clock"></div>
+    <div id="est" class="clock"></div>
+    <div id="pst" class="clock"></div>
+    <div id="ist" class="clock"></div>
+    <div id="gst" class="clock"></div>
+    <div id="jst" class="clock"></div>
+
+    <script>
+        function updateClocks() {
+            const now = new Date();
+            const options = { timeZone: "UTC", hour12: false };
+            document.getElementById('utc').innerText = "UTC: " + now.toLocaleString('en-US', options);
+            options.timeZone = "America/New_York";
+            document.getElementById('est').innerText = "EST: " + now.toLocaleString('en-US', options);
+            options.timeZone = "America/Los_Angeles";
+            document.getElementById('pst').innerText = "PST: " + now.toLocaleString('en-US', options);
+            options.timeZone = "Asia/Kolkata";
+            document.getElementById('ist').innerText = "IST: " + now.toLocaleString('en-US', options);
+            options.timeZone = "Asia/Dubai";
+            document.getElementById('gst').innerText = "GST: " + now.toLocaleString('en-US', options);
+            options.timeZone = "Asia/Tokyo";
+            document.getElementById('jst').innerText = "JST: " + now.toLocaleString('en-US', options);
+        }
+
+        setInterval(updateClocks, 1000);
+        updateClocks();
+    </script>
+</body>
+</html>
